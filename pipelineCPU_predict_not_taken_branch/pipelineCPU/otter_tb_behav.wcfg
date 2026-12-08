@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="otter_cpu_tb_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="otter_cpu_tb" />
+            <top_module name="pipe_pkg" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="1,777.247 ns"></ZoomStartTime>
+      <ZoomEndTime time="1,835.881 ns"></ZoomEndTime>
+      <Cursor1Time time="34.037 ns"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="189"></NameColumnWidth>
+      <ValueColumnWidth column_width="90"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="28" />
+   <wvobject fp_name="/otter_cpu_tb/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/IF_DEV_reg" type="array">
+      <obj_property name="ElementShortName">IF_DEV_reg</obj_property>
+      <obj_property name="ObjectShortName">IF_DEV_reg</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/DEC_EXE_reg" type="array">
+      <obj_property name="ElementShortName">DEC_EXE_reg</obj_property>
+      <obj_property name="ObjectShortName">DEC_EXE_reg</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/EXE_MEM_reg" type="array">
+      <obj_property name="ElementShortName">EXE_MEM_reg</obj_property>
+      <obj_property name="ObjectShortName">EXE_MEM_reg</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/MEM_WB_reg" type="array">
+      <obj_property name="ElementShortName">MEM_WB_reg</obj_property>
+      <obj_property name="ObjectShortName">MEM_WB_reg</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/ir" type="array">
+      <obj_property name="ElementShortName">ir[31:0]</obj_property>
+      <obj_property name="ObjectShortName">ir[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/rs1" type="array">
+      <obj_property name="ElementShortName">rs1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">rs1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/rs2" type="array">
+      <obj_property name="ElementShortName">rs2[31:0]</obj_property>
+      <obj_property name="ObjectShortName">rs2[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/alu_result" type="array">
+      <obj_property name="ElementShortName">alu_result[31:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_result[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/amuxout" type="array">
+      <obj_property name="ElementShortName">amuxout[31:0]</obj_property>
+      <obj_property name="ObjectShortName">amuxout[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/bmuxout" type="array">
+      <obj_property name="ElementShortName">bmuxout[31:0]</obj_property>
+      <obj_property name="ObjectShortName">bmuxout[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/alu_fun" type="array">
+      <obj_property name="ElementShortName">alu_fun[3:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_fun[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram" type="array">
+      <obj_property name="ElementShortName">ram[0:31][31:0]</obj_property>
+      <obj_property name="ObjectShortName">ram[0:31][31:0]</obj_property>
+      <obj_property name="isExpanded"></obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/fwd_rs1" type="array">
+      <obj_property name="ElementShortName">fwd_rs1[31:0]</obj_property>
+      <obj_property name="ObjectShortName">fwd_rs1[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/fwd_rs2" type="array">
+      <obj_property name="ElementShortName">fwd_rs2[31:0]</obj_property>
+      <obj_property name="ObjectShortName">fwd_rs2[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/fsel1" type="array">
+      <obj_property name="ElementShortName">fsel1[1:0]</obj_property>
+      <obj_property name="ObjectShortName">fsel1[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/fsel2" type="array">
+      <obj_property name="ElementShortName">fsel2[1:0]</obj_property>
+      <obj_property name="ObjectShortName">fsel2[1:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/alu_result" type="array">
+      <obj_property name="ElementShortName">alu_result[31:0]</obj_property>
+      <obj_property name="ObjectShortName">alu_result[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/pc_out" type="array">
+      <obj_property name="ElementShortName">pc_out[31:0]</obj_property>
+      <obj_property name="ObjectShortName">pc_out[31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/mispredict" type="logic">
+      <obj_property name="ElementShortName">mispredict</obj_property>
+      <obj_property name="ObjectShortName">mispredict</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[11]" type="array">
+      <obj_property name="ElementShortName">[11][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[11][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[12]" type="array">
+      <obj_property name="ElementShortName">[12][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[12][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[13]" type="array">
+      <obj_property name="ElementShortName">[13][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[13][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[14]" type="array">
+      <obj_property name="ElementShortName">[14][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[14][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[15]" type="array">
+      <obj_property name="ElementShortName">[15][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[15][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[18]" type="array">
+      <obj_property name="ElementShortName">[18][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[18][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[19]" type="array">
+      <obj_property name="ElementShortName">[19][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[19][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/otter_cpu_tb/uut/myRegFile/ram[20]" type="array">
+      <obj_property name="ElementShortName">[20][31:0]</obj_property>
+      <obj_property name="ObjectShortName">[20][31:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+</wave_config>
