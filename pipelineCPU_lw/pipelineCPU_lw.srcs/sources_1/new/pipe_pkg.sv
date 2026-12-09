@@ -31,22 +31,22 @@ package pipe_pkg;
        logic [31:0] alu_result; // can be ADDR2 for MEM
        logic [31:0] mem_result;
 
-       // logic [31:0] j_imm;
-       // logic [31:0] b_imm;
+       logic [31:0] j_imm;
+       logic [31:0] b_imm;
        logic [31:0] u_imm;
        logic [31:0] i_imm;
        logic [31:0] s_imm;
        
-       // logic br_eq, br_lt, br_ltu;
-       // logic [31:0] jalr, branch, jal;
+       logic br_eq, br_lt, br_ltu;
+       logic [31:0] jalr, branch, jal;
        
        logic reg_write;
        logic [1:0] result_src;
-       // logic PC_write;
+       logic PC_write;
        logic mem_write;
-       // logic mem_fetch;
+       logic mem_fetch;
        logic mem_read;
-       // logic [1:0] PC_source;
+       logic [1:0] PC_source;
        logic [3:0] ALU_control;
        logic ALU_srcA;
        logic [1:0] ALU_srcB;

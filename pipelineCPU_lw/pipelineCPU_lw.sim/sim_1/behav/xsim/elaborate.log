@@ -12,6 +12,8 @@ Time Resolution for simulation is 1ps
 Compiling package xil_defaultlib.pipe_pkg
 Compiling module xil_defaultlib.otter_dcdr
 Compiling module xil_defaultlib.Memory
+Compiling module xil_defaultlib.IM_cache
+Compiling module xil_defaultlib.IM_cache_ctrl
 Compiling module xil_defaultlib.PC
 Compiling module xil_defaultlib.PCmux
 Compiling module xil_defaultlib.PC_PCmux

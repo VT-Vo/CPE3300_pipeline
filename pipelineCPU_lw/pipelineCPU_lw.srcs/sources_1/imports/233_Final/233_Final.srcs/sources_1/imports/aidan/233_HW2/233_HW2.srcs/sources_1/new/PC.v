@@ -19,23 +19,13 @@
 // 
 //////////////////////////////////////////////////////////////////////////////////
 
-
-module PC(reset, PCwrite, mux, clk, PC);
-    //input signals 
+module PC(reset, PCwrite, clk, mux, PC);
     input reset, PCwrite, clk;
     input [31:0] mux;
-    //output signals
     output reg [31:0] PC;
-    
-    always @ (*)
-    begin
-        if (reset == 1'b1) PC = 0;
+
+    always @(posedge clk) begin
+        if (reset)        PC <= 32'd0;
+        else if (PCwrite) PC <= mux;
     end
-    
-    //Register model
-    always @ (posedge clk)
-    begin
-        if (PCwrite == 1'b1) //synch load
-            PC <= mux;
-    end   
 endmodule

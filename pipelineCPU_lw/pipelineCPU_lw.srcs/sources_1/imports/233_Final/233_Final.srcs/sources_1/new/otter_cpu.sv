@@ -43,6 +43,11 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     logic [31:0] mem_instr;     // instruction read from main Memory (port 1)
     logic ic_hit, ic_we, ic_stall;  // cache hit, cache write enable, cache miss stall
     logic lw_stallF, lw_stallD, lw_flushE;  // stall/flush requests from the hazard unit
+
+    // Branch / jump (resolved in EX, predict not taken)
+    logic [1:0] pcSourceE;      // PC mux select from the instruction in EX
+    logic mispredict;           // 1 = branch taken or jump in EX
+    logic flushD;               // clear IF_DEV_reg (wrong-path instruction)
     
     /*
     typedef struct packed {
@@ -93,7 +98,7 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     end
     
     always_ff @ (posedge clk) begin
-        if (rst) IF_DEV_reg <= 1'b0;
+        if (rst || flushD) IF_DEV_reg <= '0;
         else if (!stallD) begin 
             IF_DEV_reg.PC <= pc_out;
             IF_DEV_reg.PC_PLUS4 <= pc_out + 4;
@@ -102,7 +107,7 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     end
     
     always_ff @ (posedge clk) begin
-        if (rst || flushE) DEC_EXE_reg <= 1'b0;
+        if (rst || flushE) DEC_EXE_reg <= '0;
         else begin
         DEC_EXE_reg     <= IF_DEV_reg;
         
@@ -110,8 +115,8 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         DEC_EXE_reg.rs1 <= rs1;
         DEC_EXE_reg.rs2 <= rs2;
        
-        // DEC_EXE_reg.j_imm <= jtype;
-        // DEC_EXE_reg.b_imm <= btype;
+        DEC_EXE_reg.j_imm <= jtype;
+        DEC_EXE_reg.b_imm <= btype;
         DEC_EXE_reg.u_imm <= utype;
         DEC_EXE_reg.i_imm <= itype;
         DEC_EXE_reg.s_imm <= stype;
@@ -233,17 +238,17 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         .jalr (jalr),
         .branch (branch),
         .jal (jal),
-        .pcSource (2'b00), // pcSource),
+        .pcSource (pcSourceE),
         .PCout (pc_out) );
     
     //Branch address generator module
     // TO BE DONE
     BAG myBag (
-        .jtype (jtype),
-        .btype (btype),
-        .itype (itype),
-        .rs1 (rs1),
-        .pc (IF_DEV_reg.PC),
+        .jtype (DEC_EXE_reg.j_imm),
+        .btype (DEC_EXE_reg.b_imm),
+        .itype (DEC_EXE_reg.i_imm),
+        .rs1 (fwd_rs1),
+        .pc (DEC_EXE_reg.PC),
         .jalr (jalr),
         .branch (branch),
         .jal (jal)  );
@@ -251,8 +256,8 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     //Branch condition generator module
     // TO BE DONE
     BCG myBcg (
-        .rs1 (rs1),
-        .rs2 (rs2),
+        .rs1 (fwd_rs1),
+        .rs2 (fwd_rs2),
         .br_eq (br_eq),
         .br_lt (br_lt),
         .br_ltu (br_ltu)    );
@@ -321,16 +326,40 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         .DEC_EXE_reg(DEC_EXE_reg),
         .EXE_MEM_reg(EXE_MEM_reg),
         .MEM_WB_reg(MEM_WB_reg),
+        .mispredict(mispredict),
         .fsel1(fsel1),
         .fsel2(fsel2),
         .stallF(lw_stallF),
         .stallD(lw_stallD),
+        .flushD(flushD),
         .flushE(lw_flushE)
         );
 
-    // Stall if EITHER a lw dependency OR an instruction cache miss needs it
-    assign stallF = lw_stallF | ic_stall;
-    assign stallD = lw_stallD | ic_stall;
+    // PC source for the branch/jump in EX
+    always_comb begin
+        case (DEC_EXE_reg.ir[6:0])
+            7'b1101111: pcSourceE = 2'b11;                          // jal
+            7'b1100111: pcSourceE = 2'b01;                          // jalr
+            7'b1100011: begin                                       // branch
+                case (DEC_EXE_reg.ir[14:12])
+                    3'b000:  pcSourceE = br_eq   ? 2'b10 : 2'b00;   // beq
+                    3'b001:  pcSourceE = !br_eq  ? 2'b10 : 2'b00;   // bne
+                    3'b100:  pcSourceE = br_lt   ? 2'b10 : 2'b00;   // blt
+                    3'b101:  pcSourceE = !br_lt  ? 2'b10 : 2'b00;   // bge
+                    3'b110:  pcSourceE = br_ltu  ? 2'b10 : 2'b00;   // bltu
+                    3'b111:  pcSourceE = !br_ltu ? 2'b10 : 2'b00;   // bgeu
+                    default: pcSourceE = 2'b00;
+                endcase
+            end
+            default:    pcSourceE = 2'b00;
+        endcase
+    end
+    assign mispredict = (pcSourceE != 2'b00);
+
+    // Stall if EITHER a lw dependency OR an instruction cache miss needs it.
+    // A mispredict overrides both: the PC must load the target.
+    assign stallF = (lw_stallF | ic_stall) & !mispredict;
+    assign stallD = (lw_stallD | ic_stall) & !mispredict;
     assign flushE = lw_flushE | ic_stall;
     
     
