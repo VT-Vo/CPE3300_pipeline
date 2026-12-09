@@ -13,7 +13,7 @@ module otter_cpu_tb;
 
     initial begin
         #20 rst = 0;             // hold reset one full clock cycle
-        #1000 $finish;
+        #3000 $finish;   // longer: cache misses add stall cycles
     end
 endmodule
 

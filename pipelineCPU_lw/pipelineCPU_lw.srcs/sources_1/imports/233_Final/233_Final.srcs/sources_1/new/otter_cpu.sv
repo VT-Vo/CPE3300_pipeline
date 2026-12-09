@@ -38,6 +38,11 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     logic [31:0] fwd_rs1, fwd_rs2;
     logic [1:0] fsel1, fsel2;
     logic stallF, stallD, flushE;
+
+    // Instruction cache signals
+    logic [31:0] mem_instr;     // instruction read from main Memory (port 1)
+    logic ic_hit, ic_we, ic_stall;  // cache hit, cache write enable, cache miss stall
+    logic lw_stallF, lw_stallD, lw_flushE;  // stall/flush requests from the hazard unit
     
     /*
     typedef struct packed {
@@ -187,7 +192,7 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     //memory module
     Memory my_memory (
         .MEM_CLK (clk),
-        .MEM_RDEN1 (!stallD), // IF_DEV_reg.mem_fetch),
+        .MEM_RDEN1 (1'b1),    // always read; the cache decides when to use it
         .MEM_RDEN2 (EXE_MEM_reg.mem_read),
         .MEM_WE2 (EXE_MEM_reg.mem_write),
         .MEM_ADDR1 (pc_out[15:2]), // CHANGE WHEN BRANCH HAZARD
@@ -197,8 +202,28 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         .MEM_SIGN (EXE_MEM_reg.ir[14]),
         .IO_IN (iobus_in),
         .IO_WR (iobus_wr),
-        .MEM_DOUT1 (ir),
+        .MEM_DOUT1 (mem_instr),  // goes to the cache, not straight to ir
         .MEM_DOUT2 (dout2)  );
+
+    //Instruction cache (direct-mapped, 16 x 1 word)
+    // FETCH
+    IM_cache myIMcache (
+        .clk (clk),
+        .rst (rst),
+        .index (pc_out[5:2]),  // which row
+        .tag_in (pc_out[15:6]), // which address
+        .we (ic_we),
+        .data_in (mem_instr), // filled from Memory on a miss
+        .hit (ic_hit),
+        .data_out (ir) ); // instruction for IF_DEV_reg
+
+    //Instruction cache controller
+    IM_cache_ctrl myIMctrl (
+        .clk (clk),
+        .rst (rst),
+        .hit (ic_hit),
+        .we (ic_we),
+        .stall (ic_stall));
     
     //PC and PC mux module
     PC_PCmux myPC (
@@ -298,10 +323,15 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         .MEM_WB_reg(MEM_WB_reg),
         .fsel1(fsel1),
         .fsel2(fsel2),
-        .stallF(stallF),
-        .stallD(stallD),
-        .flushE(flushE)
+        .stallF(lw_stallF),
+        .stallD(lw_stallD),
+        .flushE(lw_flushE)
         );
+
+    // Stall if EITHER a lw dependency OR an instruction cache miss needs it
+    assign stallF = lw_stallF | ic_stall;
+    assign stallD = lw_stallD | ic_stall;
+    assign flushE = lw_flushE | ic_stall;
     
     
     // forward mux A & B
