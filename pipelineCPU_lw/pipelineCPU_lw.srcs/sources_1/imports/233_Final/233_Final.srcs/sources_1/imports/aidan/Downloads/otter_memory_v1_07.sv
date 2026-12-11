@@ -70,7 +70,8 @@
     (* ram_decomp = "power" *) logic [31:0] memory [0:16383];
     
     initial begin
-        $readmemh("noHZRDtest_branch.mem", memory, 0, 16383);
+        for (int i = 0; i < 16384; i++) memory[i] = 32'd0;   // start at 0, like the FPGA (not X)
+        $readmemh("branchCachetest.mem", memory, 0, 16383);
     end
     
     assign wordAddr2 = MEM_ADDR2[15:2];

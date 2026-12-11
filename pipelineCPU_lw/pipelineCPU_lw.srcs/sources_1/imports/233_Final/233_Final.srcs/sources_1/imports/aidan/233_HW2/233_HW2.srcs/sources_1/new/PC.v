@@ -24,7 +24,8 @@ module PC(reset, PCwrite, clk, mux, PC);
     input [31:0] mux;
     output reg [31:0] PC;
 
-    always @(posedge clk) begin
+    // async reset (priority), synchronous write
+    always @(posedge clk or posedge reset) begin
         if (reset)        PC <= 32'd0;
         else if (PCwrite) PC <= mux;
     end

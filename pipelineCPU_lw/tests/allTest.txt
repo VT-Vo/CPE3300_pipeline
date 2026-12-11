@@ -1,0 +1,37 @@
+.data
+ARRAY: .word 50
+
+.text
+addi x1,zero,1
+addi x2,zero,2
+addi x3,zero,3
+addi x4,zero,4
+addi x5,zero,5
+nop
+add x6,x4,x2 #x6 = 6
+and x7,x1,x3 #x7 = 1
+or x8,x5,zero #x8 = 5
+sll x9,x4,x2 #x9 = 16
+add x7,x7,x6 #x7 = 7
+slt x10,x9,x8 #x10 = 0
+add x8,x5,x3 #x8 = 8
+sub x9,x9,x7 #x9 = 9
+add x10,x7,x3 #x10 = 10
+sra x11,x8,x1 #x11 = 4
+xor x11,x8,x3 #x11 = 11
+
+# RAW TESTS
+addi x11, zero, 1    # x11 = 1
+addi x12, x11, 1     # x12 = 2   rs1 dist 1
+xor  x13, x11, x12   # x13 = 3   rs1 dist 2, rs2 dist 1
+sll  x16, x13, x11   # x16 = 6   rs1 dist 1
+add  x19, x16, x13   # x19 = 9   rs1 dist 1, rs2 dist 2
+slli x14, x11, 2     # x14 = 4
+addi x15, x14, 1     # x15 = 5   dist 1
+slli x18, x14, 1     # x18 = 8   dist 2
+xor  x17, x14, x13   # x17 = 7   dist 3
+addi x20, zero, 1    # x20 = 1
+addi x20, x20, 1     # x20 = 2
+addi x20, x20, 1     # x20 = 3   both stages hold x20: must take the newest
+addi x0,  zero, 5    # x0 stays 0
+add  x21, x0, x0     # x21 = 0   must NOT forward the 5

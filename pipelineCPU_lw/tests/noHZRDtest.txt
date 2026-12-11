@@ -1,0 +1,21 @@
+.data
+ARRAY: .word 50
+
+.text
+addi x1,zero,1
+addi x2,zero,2
+addi x3,zero,3
+addi x4,zero,4
+addi x5,zero,5
+nop
+add x6,x4,x2 #x6 = 6
+and x7,x1,x3 #x7 = 1
+or x8,x5,zero #x8 = 5
+sll x9,x4,x2 #x9 = 16
+add x7,x7,x6 #x7 = 7
+slt x10,x9,x8 #x10 = 0
+add x8,x5,x3 #x8 = 8
+sub x9,x9,x7 #x9 = 9
+add x10,x7,x3 #x10 = 10
+sra x11,x8,x1 #x11 = 4
+xor x11,x8,x3 #x11 = 11
