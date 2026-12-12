@@ -294,6 +294,5 @@ set_property PACKAGE_PIN U18 [get_ports BTNC]
 	#set_property IOSTANDARD LVCMOS33 [get_ports QspiCSn]
 
 
-## CPU clock: otter_wrapper divides the 100 MHz board clock by 2 (clk_50 toggle flip-flop).
-## Tell Vivado about the 50 MHz clock so CPU paths are timed at 20 ns.
+## 50 MHz clock so CPU paths are timed at 20 ns for critical path
 create_generated_clock -name clk_50 -source [get_ports CLK] -divide_by 2 [get_pins clk_50_reg/Q]

@@ -3,8 +3,8 @@
 module IM_cache (
     input logic clk,
     input logic rst,
-    input logic [3:0] index,      // PC[5:2]  - selects the row
-    input logic [9:0] tag_in,     // PC[15:6] - compared on read, stored on write
+    input logic [7:0] index,      // PC[9:2]  selects the row
+    input logic [5:0] tag_in,     // PC[15:10] - compared on read, stored on write
     input logic we,               // from controller: fill the row on a miss
     input logic [31:0] data_in,   // instruction coming from main Memory
     output logic hit,             // 1 = row is valid AND tag matches
@@ -12,9 +12,9 @@ module IM_cache (
 );
 
     // Cache storage: three parallel arrays, all selected by the same index
-    logic [9:0] tag_array [0:15];     // 16 rows, 10-bit tag each
-    logic [31:0] data_array [0:15];   // 16 rows, 32-bit instruction each
-    logic valid_array [0:15];         // 16 rows, 1 valid bit each
+    logic [5:0] tag_array [0:255];     // 16 rows, 10-bit tag each
+    logic [31:0] data_array [0:255];   // 16 rows, 32-bit instruction each
+    logic valid_array [0:255];         // 16 rows, 1 valid bit each
 
     // The instruction in the selected row goes straight out
     assign data_out = data_array[index];
@@ -27,7 +27,7 @@ module IM_cache (
     always_ff @(posedge clk) begin
         if (rst) begin
             // Empty the cache and every row becomes invalid
-            for (int i = 0; i < 16; i++)
+            for (int i = 0; i < 256; i++)
                 valid_array[i] <= 1'b0;
         end
         else if (we) begin

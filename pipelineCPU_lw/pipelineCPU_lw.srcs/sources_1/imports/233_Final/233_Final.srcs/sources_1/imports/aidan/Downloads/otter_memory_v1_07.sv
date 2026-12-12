@@ -71,7 +71,7 @@
     
     initial begin
         for (int i = 0; i < 16384; i++) memory[i] = 32'd0;   // start at 0, like the FPGA (not X)
-        $readmemh("branchCachetest.mem", memory, 0, 16383);
+        $readmemh("lab2_mat_mult.mem", memory, 0, 16383);
     end
     
     assign wordAddr2 = MEM_ADDR2[15:2];

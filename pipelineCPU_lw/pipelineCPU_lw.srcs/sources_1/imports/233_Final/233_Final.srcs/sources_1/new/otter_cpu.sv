@@ -210,13 +210,13 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         .MEM_DOUT1 (mem_instr),  // goes to the cache, not straight to ir
         .MEM_DOUT2 (dout2)  );
 
-    //Instruction cache (direct-mapped, 16 x 1 word)
+    //Instruction cache (direct-mapped, 256 x 1 word)
     // FETCH
     IM_cache myIMcache (
         .clk (clk),
         .rst (rst),
-        .index (pc_out[5:2]),  // which row
-        .tag_in (pc_out[15:6]), // which address
+        .index (pc_out[9:2]),  // which row
+        .tag_in (pc_out[15:10]), // which address
         .we (ic_we),
         .data_in (mem_instr), // filled from Memory on a miss
         .hit (ic_hit),

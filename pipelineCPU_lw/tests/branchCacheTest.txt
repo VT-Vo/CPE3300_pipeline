@@ -244,9 +244,13 @@ nop
 blt  x18, x5, loop 
 addi x20, x20, 1     
 
+# ======================= CACHE TESTS =======================
+# Instruction cache: direct-mapped, 16 rows x 1 instruction.
+# Row = PC[5:2], tag = PC[15:6]. A miss stalls 2 cycles.
+
 # CACHE TEST 1 - HITS
-# 7-instruction loop, run 4 times
-# pass 1 misses on every instr, passes 2-4 are all hits
+# 7-instruction loop, run 4 times. It fits in the cache, so
+# pass 1 misses on every instruction and passes 2-4 are all hits.
 # success: x21 = 4 (passes), x22 = 10 (1+2+3+4), x26 = 7
 addi x25, x0, 4          # number of passes for both tests
 addi x21, x0, 0
@@ -261,9 +265,9 @@ addi x26, x26, 1
 blt  x21, x25, hitloop
 
 # CACHE TEST 2 - CONFLICT MISSES
-# blockA and blockB start 64 bytes apart
-# same cache rows w different tags, they evict each other
-# Every pass misses on every instr
+# blockA and blockB start exactly 64 bytes apart, so they use the
+# SAME cache rows with different tags and evict each other.
+# Every pass misses on every instruction, even after pass 1.
 # success: x23 = 4 (passes), x24 = 16 (4 per pass)
 addi x23, x0, 0
 addi x24, x0, 0
