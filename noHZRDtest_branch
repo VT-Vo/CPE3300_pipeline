@@ -244,6 +244,44 @@ nop
 blt  x18, x5, loop 
 addi x20, x20, 1     
 
+# CACHE TEST 1 - HITS
+# 7-instruction loop, run 4 times
+# pass 1 misses on every instr, passes 2-4 are all hits
+# success: x21 = 4 (passes), x22 = 10 (1+2+3+4), x26 = 7
+addi x25, x0, 4          # number of passes for both tests
+addi x21, x0, 0
+addi x22, x0, 0
+hitloop:
+addi x21, x21, 1         # pass number
+add  x22, x22, x21       # sum of pass numbers
+addi x26, x21, 0         # filler so the loop has some length
+addi x26, x26, 1
+addi x26, x26, 1
+addi x26, x26, 1
+blt  x21, x25, hitloop
+
+# CACHE TEST 2 - CONFLICT MISSES
+# blockA and blockB start 64 bytes apart
+# same cache rows w different tags, they evict each other
+# Every pass misses on every instr
+# success: x23 = 4 (passes), x24 = 16 (4 per pass)
+addi x23, x0, 0
+addi x24, x0, 0
+j    blockA
+.balign 64
+blockA:
+addi x23, x23, 1         # pass number
+addi x24, x24, 1
+addi x24, x24, 1
+j    blockB              # 64 bytes later: same rows, different tag
+.balign 64
+blockB:
+addi x24, x24, 1
+addi x24, x24, 1
+blt  x23, x25, blockA
+j    cachedone
+cachedone:
+
 done:
 beq  x0, x0, done
 addi x16, x0, 99
@@ -267,24 +305,3 @@ fail16: addi x15, x0, 16
      beq  x0, x0, done
 b15: addi x13, x0, 15
      beq  x0, x0, done
-     
-
-nop
-nop
-nop
-nop
-nop
-
-# CACHE TEST
-addi x0,  x0, 0 
-addi x1,  x0, 1
-addi x2,  x0, 2
-addi x3,  x0, 3
-addi x4,  x0, 4
-addi x5,  x0, 5
-addi x6,  x0, 6
-addi x7,  x0, 7
-addi x8,  x0, 8
-addi x9,  x0, 9
-addi x10, x0, 10
-

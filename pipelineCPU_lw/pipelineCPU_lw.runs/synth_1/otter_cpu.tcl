@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.runs/synth_1/otter_cpu.tcl"
+  variable script "C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.runs/synth_1/otter_cpu.tcl"
   variable category "vivado_synth"
 }
 
@@ -57,44 +57,49 @@ if {$::dispatch::connected} {
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
 set_param general.usePosixSpawnForFork 1
+set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35tcpg236-1
 
 set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
-set_property webtalk.parent_dir C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.cache/wt [current_project]
-set_property parent.project_path C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.xpr [current_project]
+set_property webtalk.parent_dir C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.cache/wt [current_project]
+set_property parent.project_path C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.xpr [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part_repo_paths {C:/Users/vovt2/AppData/Roaming/Xilinx/Vivado/2025.1/xhub/board_store/xilinx_board_store} [current_project]
 set_property board_part digilentinc.com:basys3:part0:1.2 [current_project]
-set_property ip_output_repo c:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.cache/ip [current_project]
+set_property ip_output_repo c:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_mem {
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/Downloads/lab2_mat_mult.mem
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/Downloads/noHZRDtest.mem
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/CPE3300/allTest.mem
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/CPE3300/allTest_lw.mem
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/Downloads/lab2_mat_mult.mem
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/Downloads/noHZRDtest.mem
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/CPE3300/allTest.mem
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/CPE3300/allTest_lw.mem
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/CPE3300_Final/noHZRDtest_branch.mem
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/Downloads/branchCacheTest.mem
 }
 read_verilog -library xil_defaultlib -sv {
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW5/233_HW5.srcs/sources_1/new/BAG.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW5/233_HW5.srcs/sources_1/new/BCG.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW4/233_HW4.srcs/sources_1/new/Imm_Gen.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW2/233_HW2.srcs/sources_1/new/PC_PCmux.v
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW4_2/233_HW4_2.srcs/sources_1/new/alu.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/new/pipe_pkg.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/new/myHCU.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/new/otter_dcdr.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/Downloads/otter_memory_v1_07.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW3/233_HW3.srcs/sources_1/new/regFile.sv
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/new/otter_cpu.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW5/233_HW5.srcs/sources_1/new/BAG.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW5/233_HW5.srcs/sources_1/new/BCG.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/new/IM_cache.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/new/IM_cache_ctrl.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW4/233_HW4.srcs/sources_1/new/Imm_Gen.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW2/233_HW2.srcs/sources_1/new/PC_PCmux.v
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW4_2/233_HW4_2.srcs/sources_1/new/alu.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/new/pipe_pkg.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/new/myHCU.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/new/otter_dcdr.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/Downloads/otter_memory_v1_07.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW3/233_HW3.srcs/sources_1/new/regFile.sv
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/new/otter_cpu.sv
 }
 read_verilog -library xil_defaultlib {
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW2/233_HW2.srcs/sources_1/new/PC.v
-  C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW2/233_HW2.srcs/sources_1/new/PCmux.v
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW2/233_HW2.srcs/sources_1/new/PC.v
+  C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/sources_1/imports/233_Final/233_Final.srcs/sources_1/imports/aidan/233_HW2/233_HW2.srcs/sources_1/new/PCmux.v
 }
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -106,6 +111,8 @@ foreach dcp [get_files -quiet -all -filter file_type=="Design\ Checkpoint"] {
   set_property used_in_implementation false $dcp
 }
 set_param ips.enableIPCacheLiteLoad 1
+
+read_checkpoint -auto_incremental -incremental C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.srcs/utils_1/imports/synth_1/otter_cpu.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }

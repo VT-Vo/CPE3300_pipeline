@@ -25,7 +25,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Users/vovt2/classes/CPE3300/pipelineCPU/pipelineCPU.runs/synth_1'
+HD_PWD='C:/Users/vovt2/classes/CPE3300/CPE3300_Final/pipelineCPU_lw/pipelineCPU_lw.runs/synth_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

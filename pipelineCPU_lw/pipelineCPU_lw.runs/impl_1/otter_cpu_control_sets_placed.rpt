@@ -1,0 +1,87 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Dec 11 18:30:30 2026
+| Host         : VT_Vo running 64-bit major release  (build 9200)
+| Command      : report_control_sets -verbose -file otter_cpu_control_sets_placed.rpt
+| Design       : otter_cpu
+| Device       : xc7a35t
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Control Set Information
+
+Table of Contents
+-----------------
+1. Summary
+2. Histogram
+3. Flip-Flop Distribution
+4. Detailed Control Set Information
+
+1. Summary
+----------
+
++----------------------------------------------------------+-------+
+|                          Status                          | Count |
++----------------------------------------------------------+-------+
+| Total control sets                                       |     9 |
+|    Minimum number of control sets                        |     9 |
+|    Addition due to synthesis replication                 |     0 |
+|    Addition due to physical synthesis replication        |     0 |
+| Unused register locations in slices containing registers |    27 |
++----------------------------------------------------------+-------+
+* Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
+** Run report_qor_suggestions for automated merging and remapping suggestions
+
+
+2. Histogram
+------------
+
++--------------------+-------+
+|       Fanout       | Count |
++--------------------+-------+
+| Total control sets |     9 |
+| >= 0 to < 4        |     0 |
+| >= 4 to < 6        |     0 |
+| >= 6 to < 8        |     0 |
+| >= 8 to < 10       |     1 |
+| >= 10 to < 12      |     0 |
+| >= 12 to < 14      |     0 |
+| >= 14 to < 16      |     0 |
+| >= 16              |     8 |
++--------------------+-------+
+* Control sets can be remapped at either synth_design or opt_design
+
+
+3. Flip-Flop Distribution
+-------------------------
+
++--------------+-----------------------+------------------------+-----------------+--------------+
+| Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
++--------------+-----------------------+------------------------+-----------------+--------------+
+| No           | No                    | No                     |             274 |          147 |
+| No           | No                    | Yes                    |               0 |            0 |
+| No           | Yes                   | No                     |             124 |           48 |
+| Yes          | No                    | No                     |              64 |           30 |
+| Yes          | No                    | Yes                    |               0 |            0 |
+| Yes          | Yes                   | No                     |             127 |           43 |
++--------------+-----------------------+------------------------+-----------------+--------------+
+
+
+4. Detailed Control Set Information
+-----------------------------------
+
++----------------+---------------------------------------+------------------+------------------+----------------+--------------+
+|  Clock Signal  |             Enable Signal             | Set/Reset Signal | Slice Load Count | Bel Load Count | Bels / Slice |
++----------------+---------------------------------------+------------------+------------------+----------------+--------------+
+| ~clk_IBUF_BUFG |                                       |                  |                8 |              9 |         1.12 |
+|  clk_IBUF_BUFG |                                       | rst_IBUF         |                8 |             17 |         2.12 |
+|  clk_IBUF_BUFG | EXE_MEM_reg_reg[mem_read_n_0_]        |                  |               17 |             32 |         1.88 |
+|  clk_IBUF_BUFG | myIMctrl/E[0]                         | rst_IBUF         |               13 |             32 |         2.46 |
+| ~clk_IBUF_BUFG | MEM_WB_reg_reg[mem_result][6]_i_6_n_0 |                  |               13 |             32 |         2.46 |
+|  clk_IBUF_BUFG | myIMctrl/state_reg_0                  |                  |               11 |             42 |         3.82 |
+|  clk_IBUF_BUFG | myIMctrl/E[0]                         | myRegFile/SR[0]  |               30 |             95 |         3.17 |
+|  clk_IBUF_BUFG |                                       | myIMctrl/p_2_out |               40 |            107 |         2.67 |
+|  clk_IBUF_BUFG |                                       |                  |              139 |            265 |         1.91 |
++----------------+---------------------------------------+------------------+------------------+----------------+--------------+
+
+

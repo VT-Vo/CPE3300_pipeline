@@ -55,10 +55,17 @@ fsel =  2'b00, no forward
     assign de_rs1 = IF_DEV_reg.ir[19:15];
     assign de_rs2 = IF_DEV_reg.ir[24:20];
 
+    logic [6:0] de_op;
+    logic uses_rs1, uses_rs2;
+    assign de_op    = IF_DEV_reg.ir[6:0];
+    assign uses_rs1 = !(de_op == 7'b0110111 || de_op == 7'b0010111 || de_op == 7'b1101111); // not lui/auipc/jal
+    assign uses_rs2 =  (de_op == 7'b0110011 || de_op == 7'b0100011 || de_op == 7'b1100011); // R-type/store/branch
+
     logic lwStall;
     assign lwStall = DEC_EXE_reg.mem_read && DEC_EXE_reg.rd != 0 &&
-                    (DEC_EXE_reg.rd == de_rs1 || DEC_EXE_reg.rd == de_rs2);
-
+                     ((uses_rs1 && DEC_EXE_reg.rd == de_rs1) ||
+                      (uses_rs2 && DEC_EXE_reg.rd == de_rs2));
+                      
 /* branch misprediction
    The branch/jump is resolved in EX. The two younger instructions (in fetch
    and in decode) came from the wrong path, so both are squashed:

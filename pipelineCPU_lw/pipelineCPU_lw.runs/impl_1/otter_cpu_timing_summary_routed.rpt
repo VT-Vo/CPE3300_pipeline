@@ -1,0 +1,802 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.1 (win64) Build 6140274 Thu May 22 00:12:29 MDT 2025
+| Date         : Fri Dec 11 18:30:45 2026
+| Host         : VT_Vo running 64-bit major release  (build 9200)
+| Command      : report_timing_summary -max_paths 10 -routable_nets -report_unconstrained -file otter_cpu_timing_summary_routed.rpt -pb otter_cpu_timing_summary_routed.pb -rpx otter_cpu_timing_summary_routed.rpx -warn_on_violation
+| Design       : otter_cpu
+| Device       : 7a35t-cpg236
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+Rule       Severity          Description                                 Violations  
+---------  ----------------  ------------------------------------------  ----------  
+TIMING-17  Critical Warning  Non-clocked sequential cell                 667         
+SYNTH-6    Warning           Timing of a RAM block might be sub-optimal  18          
+
+Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (667)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (2307)
+5. checking no_input_delay (33)
+6. checking no_output_delay (65)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (667)
+--------------------------
+ There are 667 register/latch pins with no clock driven by root clock pin: clk (HIGH)
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (2307)
+---------------------------------------------------
+ There are 2307 pins that are not constrained for maximum delay. (HIGH)
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (33)
+-------------------------------
+ There are 33 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (65)
+--------------------------------
+ There are 65 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+        inf        0.000                      0                 2372          inf        0.000                      0                 2372           NA           NA                      NA                    NA  
+
+
+There are no user specified timing constraints.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock    
+----------    ----------    --------    
+(none)                                    
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay          2372 Endpoints
+Min Delay          2372 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][15]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.552ns  (logic 2.710ns (15.440%)  route 14.842ns (84.560%))
+  Logic Levels:           13  (CARRY4=4 FDRE=1 LUT3=1 LUT5=1 LUT6=6)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.243     5.212    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X45Y28         LUT6 (Prop_lut6_I0_O)        0.124     5.336 r  myRegFile/EXE_MEM_reg[rs2][3]_i_1/O
+                         net (fo=9, routed)           1.249     6.585    myRegFile/fwd_rs2[3]
+    SLICE_X45Y20         LUT6 (Prop_lut6_I0_O)        0.124     6.709 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_7/O
+                         net (fo=105, routed)         5.061    11.770    myRegFile/bmuxout[3]
+    SLICE_X35Y21         LUT3 (Prop_lut3_I0_O)        0.124    11.894 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_14/O
+                         net (fo=1, routed)           0.000    11.894    myRegFile/EXE_MEM_reg[alu_result][3]_i_14_n_0
+    SLICE_X35Y21         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.295 r  myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11/CO[3]
+                         net (fo=1, routed)           0.000    12.295    myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11_n_0
+    SLICE_X35Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.409 r  myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16/CO[3]
+                         net (fo=1, routed)           0.000    12.409    myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16_n_0
+    SLICE_X35Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.523 r  myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.523    myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13_n_0
+    SLICE_X35Y24         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    12.836 r  myRegFile/EXE_MEM_reg_reg[alu_result][15]_i_13/O[3]
+                         net (fo=1, routed)           0.863    13.699    myRegFile/myALU/data8[15]
+    SLICE_X32Y28         LUT5 (Prop_lut5_I1_O)        0.306    14.005 r  myRegFile/EXE_MEM_reg[alu_result][15]_i_6/O
+                         net (fo=1, routed)           0.944    14.950    myRegFile/EXE_MEM_reg[alu_result][15]_i_6_n_0
+    SLICE_X31Y26         LUT6 (Prop_lut6_I0_O)        0.124    15.074 r  myRegFile/EXE_MEM_reg[alu_result][15]_i_2/O
+                         net (fo=1, routed)           1.019    16.092    myRegFile/EXE_MEM_reg[alu_result][15]_i_2_n_0
+    SLICE_X31Y24         LUT6 (Prop_lut6_I0_O)        0.124    16.216 r  myRegFile/EXE_MEM_reg[alu_result][15]_i_1/O
+                         net (fo=2, routed)           1.335    17.552    alu_result[15]
+    SLICE_X8Y15          FDRE                                         r  EXE_MEM_reg_reg[alu_result][15]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][27]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.485ns  (logic 3.052ns (17.455%)  route 14.433ns (82.545%))
+  Logic Levels:           16  (CARRY4=7 FDRE=1 LUT3=1 LUT5=1 LUT6=6)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.243     5.212    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X45Y28         LUT6 (Prop_lut6_I0_O)        0.124     5.336 r  myRegFile/EXE_MEM_reg[rs2][3]_i_1/O
+                         net (fo=9, routed)           1.249     6.585    myRegFile/fwd_rs2[3]
+    SLICE_X45Y20         LUT6 (Prop_lut6_I0_O)        0.124     6.709 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_7/O
+                         net (fo=105, routed)         5.061    11.770    myRegFile/bmuxout[3]
+    SLICE_X35Y21         LUT3 (Prop_lut3_I0_O)        0.124    11.894 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_14/O
+                         net (fo=1, routed)           0.000    11.894    myRegFile/EXE_MEM_reg[alu_result][3]_i_14_n_0
+    SLICE_X35Y21         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.295 r  myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11/CO[3]
+                         net (fo=1, routed)           0.000    12.295    myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11_n_0
+    SLICE_X35Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.409 r  myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16/CO[3]
+                         net (fo=1, routed)           0.000    12.409    myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16_n_0
+    SLICE_X35Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.523 r  myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.523    myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13_n_0
+    SLICE_X35Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.637 r  myRegFile/EXE_MEM_reg_reg[alu_result][15]_i_13/CO[3]
+                         net (fo=1, routed)           0.009    12.646    myRegFile/EXE_MEM_reg_reg[alu_result][15]_i_13_n_0
+    SLICE_X35Y25         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.760 r  myRegFile/EXE_MEM_reg_reg[alu_result][19]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.760    myRegFile/EXE_MEM_reg_reg[alu_result][19]_i_13_n_0
+    SLICE_X35Y26         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.874 r  myRegFile/EXE_MEM_reg_reg[alu_result][23]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.874    myRegFile/EXE_MEM_reg_reg[alu_result][23]_i_13_n_0
+    SLICE_X35Y27         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    13.187 r  myRegFile/EXE_MEM_reg_reg[alu_result][31]_i_17/O[3]
+                         net (fo=1, routed)           1.004    14.191    myRegFile/myALU/data8[27]
+    SLICE_X34Y29         LUT5 (Prop_lut5_I1_O)        0.306    14.497 r  myRegFile/EXE_MEM_reg[alu_result][27]_i_6/O
+                         net (fo=1, routed)           0.569    15.066    myRegFile/EXE_MEM_reg[alu_result][27]_i_6_n_0
+    SLICE_X34Y31         LUT6 (Prop_lut6_I0_O)        0.124    15.190 r  myRegFile/EXE_MEM_reg[alu_result][27]_i_2/O
+                         net (fo=1, routed)           0.806    15.997    myRegFile/EXE_MEM_reg[alu_result][27]_i_2_n_0
+    SLICE_X38Y31         LUT6 (Prop_lut6_I0_O)        0.124    16.121 r  myRegFile/EXE_MEM_reg[alu_result][27]_i_1/O
+                         net (fo=2, routed)           1.364    17.485    alu_result[27]
+    SLICE_X8Y28          FDRE                                         r  EXE_MEM_reg_reg[alu_result][27]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][21]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.482ns  (logic 1.586ns (9.072%)  route 15.896ns (90.928%))
+  Logic Levels:           9  (FDRE=1 LUT5=2 LUT6=6)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.243     5.212    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X45Y28         LUT6 (Prop_lut6_I0_O)        0.124     5.336 r  myRegFile/EXE_MEM_reg[rs2][3]_i_1/O
+                         net (fo=9, routed)           1.249     6.585    myRegFile/fwd_rs2[3]
+    SLICE_X45Y20         LUT6 (Prop_lut6_I0_O)        0.124     6.709 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_7/O
+                         net (fo=105, routed)         5.848    12.558    myRegFile/bmuxout[3]
+    SLICE_X14Y28         LUT5 (Prop_lut5_I1_O)        0.124    12.682 r  myRegFile/EXE_MEM_reg[alu_result][22]_i_13/O
+                         net (fo=4, routed)           0.889    13.571    myRegFile/EXE_MEM_reg[alu_result][22]_i_13_n_0
+    SLICE_X15Y28         LUT5 (Prop_lut5_I4_O)        0.124    13.695 r  myRegFile/EXE_MEM_reg[alu_result][22]_i_7/O
+                         net (fo=2, routed)           1.092    14.786    myRegFile/EXE_MEM_reg[alu_result][22]_i_7_n_0
+    SLICE_X31Y28         LUT6 (Prop_lut6_I5_O)        0.124    14.910 r  myRegFile/EXE_MEM_reg[alu_result][21]_i_2/O
+                         net (fo=1, routed)           0.952    15.862    myRegFile/EXE_MEM_reg[alu_result][21]_i_2_n_0
+    SLICE_X34Y29         LUT6 (Prop_lut6_I0_O)        0.124    15.986 r  myRegFile/EXE_MEM_reg[alu_result][21]_i_1/O
+                         net (fo=2, routed)           1.495    17.482    alu_result[21]
+    SLICE_X6Y23          FDRE                                         r  EXE_MEM_reg_reg[alu_result][21]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][16]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.297ns  (logic 1.586ns (9.169%)  route 15.711ns (90.831%))
+  Logic Levels:           9  (FDRE=1 LUT5=1 LUT6=7)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 r  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 r  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.940     5.909    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X47Y28         LUT6 (Prop_lut6_I0_O)        0.124     6.033 f  myRegFile/EXE_MEM_reg[rs2][4]_i_1/O
+                         net (fo=9, routed)           1.223     7.256    myRegFile/fwd_rs2[4]
+    SLICE_X44Y21         LUT6 (Prop_lut6_I0_O)        0.124     7.380 f  myRegFile/EXE_MEM_reg[alu_result][4]_i_10/O
+                         net (fo=104, routed)         4.944    12.324    myRegFile/bmuxout[4]
+    SLICE_X45Y24         LUT6 (Prop_lut6_I5_O)        0.124    12.448 r  myRegFile/EXE_MEM_reg[alu_result][17]_i_13/O
+                         net (fo=2, routed)           1.343    13.792    myRegFile/EXE_MEM_reg[alu_result][17]_i_13_n_0
+    SLICE_X41Y29         LUT5 (Prop_lut5_I0_O)        0.124    13.916 r  myRegFile/EXE_MEM_reg[alu_result][17]_i_8/O
+                         net (fo=2, routed)           1.033    14.949    myRegFile/EXE_MEM_reg[alu_result][17]_i_8_n_0
+    SLICE_X37Y24         LUT6 (Prop_lut6_I4_O)        0.124    15.073 r  myRegFile/EXE_MEM_reg[alu_result][16]_i_3/O
+                         net (fo=1, routed)           1.021    16.094    myRegFile/EXE_MEM_reg[alu_result][16]_i_3_n_0
+    SLICE_X31Y26         LUT6 (Prop_lut6_I2_O)        0.124    16.218 r  myRegFile/EXE_MEM_reg[alu_result][16]_i_1/O
+                         net (fo=2, routed)           1.080    17.297    alu_result[16]
+    SLICE_X8Y16          FDRE                                         r  EXE_MEM_reg_reg[alu_result][16]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][19]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.244ns  (logic 1.586ns (9.198%)  route 15.658ns (90.802%))
+  Logic Levels:           9  (FDRE=1 LUT5=1 LUT6=7)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.243     5.212    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X45Y28         LUT6 (Prop_lut6_I0_O)        0.124     5.336 r  myRegFile/EXE_MEM_reg[rs2][3]_i_1/O
+                         net (fo=9, routed)           1.249     6.585    myRegFile/fwd_rs2[3]
+    SLICE_X45Y20         LUT6 (Prop_lut6_I0_O)        0.124     6.709 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_7/O
+                         net (fo=105, routed)         5.837    12.547    myRegFile/bmuxout[3]
+    SLICE_X15Y29         LUT6 (Prop_lut6_I4_O)        0.124    12.671 r  myRegFile/EXE_MEM_reg[alu_result][21]_i_15/O
+                         net (fo=2, routed)           0.826    13.497    myRegFile/EXE_MEM_reg[alu_result][21]_i_15_n_0
+    SLICE_X15Y27         LUT5 (Prop_lut5_I0_O)        0.124    13.621 r  myRegFile/EXE_MEM_reg[alu_result][19]_i_10/O
+                         net (fo=2, routed)           1.103    14.724    myRegFile/EXE_MEM_reg[alu_result][19]_i_10_n_0
+    SLICE_X33Y29         LUT6 (Prop_lut6_I0_O)        0.124    14.848 r  myRegFile/EXE_MEM_reg[alu_result][19]_i_4/O
+                         net (fo=1, routed)           0.756    15.604    myRegFile/EXE_MEM_reg[alu_result][19]_i_4_n_0
+    SLICE_X36Y29         LUT6 (Prop_lut6_I4_O)        0.124    15.728 r  myRegFile/EXE_MEM_reg[alu_result][19]_i_1/O
+                         net (fo=2, routed)           1.515    17.244    alu_result[19]
+    SLICE_X6Y21          FDRE                                         r  EXE_MEM_reg_reg[alu_result][19]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][13]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.180ns  (logic 1.836ns (10.687%)  route 15.344ns (89.313%))
+  Logic Levels:           9  (FDRE=1 LUT3=1 LUT6=7)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 r  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 r  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.940     5.909    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X47Y28         LUT6 (Prop_lut6_I0_O)        0.124     6.033 f  myRegFile/EXE_MEM_reg[rs2][4]_i_1/O
+                         net (fo=9, routed)           1.223     7.256    myRegFile/fwd_rs2[4]
+    SLICE_X44Y21         LUT6 (Prop_lut6_I0_O)        0.124     7.380 f  myRegFile/EXE_MEM_reg[alu_result][4]_i_10/O
+                         net (fo=104, routed)         5.152    12.532    myRegFile/bmuxout[4]
+    SLICE_X44Y23         LUT6 (Prop_lut6_I5_O)        0.124    12.656 r  myRegFile/EXE_MEM_reg[alu_result][16]_i_13/O
+                         net (fo=2, routed)           1.049    13.705    myRegFile/EXE_MEM_reg[alu_result][16]_i_13_n_0
+    SLICE_X34Y23         LUT3 (Prop_lut3_I2_O)        0.150    13.855 r  myRegFile/EXE_MEM_reg[alu_result][14]_i_8/O
+                         net (fo=2, routed)           0.873    14.729    myRegFile/EXE_MEM_reg[alu_result][14]_i_8_n_0
+    SLICE_X34Y25         LUT6 (Prop_lut6_I4_O)        0.348    15.077 r  myRegFile/EXE_MEM_reg[alu_result][13]_i_3/O
+                         net (fo=1, routed)           0.627    15.703    myRegFile/EXE_MEM_reg[alu_result][13]_i_3_n_0
+    SLICE_X29Y25         LUT6 (Prop_lut6_I2_O)        0.124    15.827 r  myRegFile/EXE_MEM_reg[alu_result][13]_i_1/O
+                         net (fo=2, routed)           1.353    17.180    alu_result[13]
+    SLICE_X10Y14         FDRE                                         r  EXE_MEM_reg_reg[alu_result][13]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][17]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.122ns  (logic 1.822ns (10.641%)  route 15.300ns (89.359%))
+  Logic Levels:           9  (FDRE=1 LUT4=1 LUT5=1 LUT6=6)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.243     5.212    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X45Y28         LUT6 (Prop_lut6_I0_O)        0.124     5.336 r  myRegFile/EXE_MEM_reg[rs2][3]_i_1/O
+                         net (fo=9, routed)           1.249     6.585    myRegFile/fwd_rs2[3]
+    SLICE_X45Y20         LUT6 (Prop_lut6_I0_O)        0.124     6.709 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_7/O
+                         net (fo=105, routed)         5.026    11.736    myRegFile/bmuxout[3]
+    SLICE_X15Y24         LUT4 (Prop_lut4_I2_O)        0.152    11.888 r  myRegFile/EXE_MEM_reg[alu_result][18]_i_15/O
+                         net (fo=4, routed)           1.156    13.044    myRegFile/EXE_MEM_reg[alu_result][18]_i_15_n_0
+    SLICE_X14Y26         LUT5 (Prop_lut5_I4_O)        0.332    13.376 r  myRegFile/EXE_MEM_reg[alu_result][18]_i_9/O
+                         net (fo=2, routed)           1.097    14.473    myRegFile/EXE_MEM_reg[alu_result][18]_i_9_n_0
+    SLICE_X30Y26         LUT6 (Prop_lut6_I2_O)        0.124    14.597 r  myRegFile/EXE_MEM_reg[alu_result][17]_i_4/O
+                         net (fo=1, routed)           0.962    15.559    myRegFile/EXE_MEM_reg[alu_result][17]_i_4_n_0
+    SLICE_X30Y27         LUT6 (Prop_lut6_I4_O)        0.124    15.683 r  myRegFile/EXE_MEM_reg[alu_result][17]_i_1/O
+                         net (fo=2, routed)           1.439    17.122    alu_result[17]
+    SLICE_X6Y19          FDRE                                         r  EXE_MEM_reg_reg[alu_result][17]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][14]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.094ns  (logic 2.632ns (15.397%)  route 14.462ns (84.603%))
+  Logic Levels:           13  (CARRY4=4 FDRE=1 LUT3=1 LUT4=1 LUT6=6)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.243     5.212    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X45Y28         LUT6 (Prop_lut6_I0_O)        0.124     5.336 r  myRegFile/EXE_MEM_reg[rs2][3]_i_1/O
+                         net (fo=9, routed)           1.249     6.585    myRegFile/fwd_rs2[3]
+    SLICE_X45Y20         LUT6 (Prop_lut6_I0_O)        0.124     6.709 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_7/O
+                         net (fo=105, routed)         5.061    11.770    myRegFile/bmuxout[3]
+    SLICE_X35Y21         LUT3 (Prop_lut3_I0_O)        0.124    11.894 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_14/O
+                         net (fo=1, routed)           0.000    11.894    myRegFile/EXE_MEM_reg[alu_result][3]_i_14_n_0
+    SLICE_X35Y21         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.295 r  myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11/CO[3]
+                         net (fo=1, routed)           0.000    12.295    myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11_n_0
+    SLICE_X35Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.409 r  myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16/CO[3]
+                         net (fo=1, routed)           0.000    12.409    myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16_n_0
+    SLICE_X35Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.523 r  myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.523    myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13_n_0
+    SLICE_X35Y24         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    12.762 r  myRegFile/EXE_MEM_reg_reg[alu_result][15]_i_13/O[2]
+                         net (fo=1, routed)           0.462    13.224    myRegFile/myALU/data8[14]
+    SLICE_X34Y25         LUT4 (Prop_lut4_I1_O)        0.302    13.526 r  myRegFile/EXE_MEM_reg[alu_result][14]_i_6/O
+                         net (fo=1, routed)           0.998    14.523    myRegFile/EXE_MEM_reg[alu_result][14]_i_6_n_0
+    SLICE_X31Y25         LUT6 (Prop_lut6_I1_O)        0.124    14.647 r  myRegFile/EXE_MEM_reg[alu_result][14]_i_2/O
+                         net (fo=1, routed)           0.824    15.471    myRegFile/EXE_MEM_reg[alu_result][14]_i_2_n_0
+    SLICE_X31Y24         LUT6 (Prop_lut6_I0_O)        0.124    15.595 r  myRegFile/EXE_MEM_reg[alu_result][14]_i_1/O
+                         net (fo=2, routed)           1.499    17.094    alu_result[14]
+    SLICE_X8Y13          FDRE                                         r  EXE_MEM_reg_reg[alu_result][14]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][30]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.040ns  (logic 3.088ns (18.122%)  route 13.952ns (81.878%))
+  Logic Levels:           17  (CARRY4=8 FDRE=1 LUT3=1 LUT5=1 LUT6=6)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 f  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.243     5.212    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X45Y28         LUT6 (Prop_lut6_I0_O)        0.124     5.336 r  myRegFile/EXE_MEM_reg[rs2][3]_i_1/O
+                         net (fo=9, routed)           1.249     6.585    myRegFile/fwd_rs2[3]
+    SLICE_X45Y20         LUT6 (Prop_lut6_I0_O)        0.124     6.709 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_7/O
+                         net (fo=105, routed)         5.061    11.770    myRegFile/bmuxout[3]
+    SLICE_X35Y21         LUT3 (Prop_lut3_I0_O)        0.124    11.894 r  myRegFile/EXE_MEM_reg[alu_result][3]_i_14/O
+                         net (fo=1, routed)           0.000    11.894    myRegFile/EXE_MEM_reg[alu_result][3]_i_14_n_0
+    SLICE_X35Y21         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    12.295 r  myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11/CO[3]
+                         net (fo=1, routed)           0.000    12.295    myRegFile/EXE_MEM_reg_reg[alu_result][3]_i_11_n_0
+    SLICE_X35Y22         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.409 r  myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16/CO[3]
+                         net (fo=1, routed)           0.000    12.409    myRegFile/EXE_MEM_reg_reg[alu_result][7]_i_16_n_0
+    SLICE_X35Y23         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.523 r  myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.523    myRegFile/EXE_MEM_reg_reg[alu_result][11]_i_13_n_0
+    SLICE_X35Y24         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.637 r  myRegFile/EXE_MEM_reg_reg[alu_result][15]_i_13/CO[3]
+                         net (fo=1, routed)           0.009    12.646    myRegFile/EXE_MEM_reg_reg[alu_result][15]_i_13_n_0
+    SLICE_X35Y25         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.760 r  myRegFile/EXE_MEM_reg_reg[alu_result][19]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.760    myRegFile/EXE_MEM_reg_reg[alu_result][19]_i_13_n_0
+    SLICE_X35Y26         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.874 r  myRegFile/EXE_MEM_reg_reg[alu_result][23]_i_13/CO[3]
+                         net (fo=1, routed)           0.000    12.874    myRegFile/EXE_MEM_reg_reg[alu_result][23]_i_13_n_0
+    SLICE_X35Y27         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    12.988 r  myRegFile/EXE_MEM_reg_reg[alu_result][31]_i_17/CO[3]
+                         net (fo=1, routed)           0.000    12.988    myRegFile/EXE_MEM_reg_reg[alu_result][31]_i_17_n_0
+    SLICE_X35Y28         CARRY4 (Prop_carry4_CI_O[2])
+                                                      0.239    13.227 r  myRegFile/EXE_MEM_reg_reg[alu_result][31]_i_7/O[2]
+                         net (fo=1, routed)           0.835    14.062    myRegFile/myALU/data8[30]
+    SLICE_X36Y32         LUT5 (Prop_lut5_I1_O)        0.302    14.364 r  myRegFile/EXE_MEM_reg[alu_result][30]_i_6/O
+                         net (fo=1, routed)           0.667    15.031    myRegFile/EXE_MEM_reg[alu_result][30]_i_6_n_0
+    SLICE_X36Y32         LUT6 (Prop_lut6_I0_O)        0.124    15.155 r  myRegFile/EXE_MEM_reg[alu_result][30]_i_2/O
+                         net (fo=1, routed)           0.656    15.810    myRegFile/EXE_MEM_reg[alu_result][30]_i_2_n_0
+    SLICE_X37Y32         LUT6 (Prop_lut6_I0_O)        0.124    15.934 r  myRegFile/EXE_MEM_reg[alu_result][30]_i_1/O
+                         net (fo=2, routed)           1.106    17.040    alu_result[30]
+    SLICE_X8Y31          FDRE                                         r  EXE_MEM_reg_reg[alu_result][30]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[ir][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[alu_result][12]_lopt_replica/D
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        17.025ns  (logic 1.816ns (10.667%)  route 15.209ns (89.333%))
+  Logic Levels:           9  (FDRE=1 LUT3=1 LUT6=7)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y21         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[ir][23]/C
+    SLICE_X47Y21         FDRE (Prop_fdre_C_Q)         0.419     0.419 r  DEC_EXE_reg_reg[ir][23]/Q
+                         net (fo=9, routed)           2.030     2.449    myPC/myPC/PC_reg[4]_i_3_1
+    SLICE_X47Y24         LUT6 (Prop_lut6_I2_O)        0.299     2.748 r  myPC/myPC/EXE_MEM_reg[rs2][31]_i_7/O
+                         net (fo=5, routed)           1.097     3.845    myPC/myPC/DEC_EXE_reg_reg[ir][24]
+    SLICE_X48Y25         LUT6 (Prop_lut6_I2_O)        0.124     3.969 r  myPC/myPC/EXE_MEM_reg[rs2][31]_i_2/O
+                         net (fo=32, routed)          1.940     5.909    myRegFile/EXE_MEM_reg_reg[rs2][0]
+    SLICE_X47Y28         LUT6 (Prop_lut6_I0_O)        0.124     6.033 f  myRegFile/EXE_MEM_reg[rs2][4]_i_1/O
+                         net (fo=9, routed)           1.223     7.256    myRegFile/fwd_rs2[4]
+    SLICE_X44Y21         LUT6 (Prop_lut6_I0_O)        0.124     7.380 f  myRegFile/EXE_MEM_reg[alu_result][4]_i_10/O
+                         net (fo=104, routed)         4.719    12.099    myRegFile/bmuxout[4]
+    SLICE_X45Y24         LUT6 (Prop_lut6_I5_O)        0.124    12.223 r  myRegFile/EXE_MEM_reg[alu_result][15]_i_15/O
+                         net (fo=2, routed)           1.165    13.389    myRegFile/EXE_MEM_reg[alu_result][15]_i_15_n_0
+    SLICE_X34Y23         LUT3 (Prop_lut3_I2_O)        0.150    13.539 r  myRegFile/EXE_MEM_reg[alu_result][13]_i_8/O
+                         net (fo=2, routed)           0.814    14.353    myRegFile/EXE_MEM_reg[alu_result][13]_i_8_n_0
+    SLICE_X34Y24         LUT6 (Prop_lut6_I4_O)        0.328    14.681 r  myRegFile/EXE_MEM_reg[alu_result][12]_i_3/O
+                         net (fo=1, routed)           0.972    15.653    myRegFile/EXE_MEM_reg[alu_result][12]_i_3_n_0
+    SLICE_X30Y24         LUT6 (Prop_lut6_I2_O)        0.124    15.777 r  myRegFile/EXE_MEM_reg[alu_result][12]_i_1/O
+                         net (fo=2, routed)           1.248    17.025    alu_result[12]
+    SLICE_X8Y11          FDRE                                         r  EXE_MEM_reg_reg[alu_result][12]_lopt_replica/D
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[PC_PLUS4][8]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[PC_PLUS4][8]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.192ns  (logic 0.128ns (66.728%)  route 0.064ns (33.272%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y22         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[PC_PLUS4][8]/C
+    SLICE_X48Y22         FDRE (Prop_fdre_C_Q)         0.128     0.128 r  DEC_EXE_reg_reg[PC_PLUS4][8]/Q
+                         net (fo=1, routed)           0.064     0.192    DEC_EXE_reg_reg[PC_PLUS_n_0_4][8]
+    SLICE_X49Y22         FDRE                                         r  EXE_MEM_reg_reg[PC_PLUS4][8]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[PC_PLUS4][12]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[PC_PLUS4][12]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.194ns  (logic 0.141ns (72.697%)  route 0.053ns (27.303%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y22         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[PC_PLUS4][12]/C
+    SLICE_X48Y22         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  DEC_EXE_reg_reg[PC_PLUS4][12]/Q
+                         net (fo=1, routed)           0.053     0.194    DEC_EXE_reg_reg[PC_PLUS_n_0_4][12]
+    SLICE_X49Y22         FDRE                                         r  EXE_MEM_reg_reg[PC_PLUS4][12]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 EXE_MEM_reg_reg[result_src][1]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            MEM_WB_reg_reg[result_src][1]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.197ns  (logic 0.141ns (71.611%)  route 0.056ns (28.389%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X43Y19         FDRE                         0.000     0.000 r  EXE_MEM_reg_reg[result_src][1]/C
+    SLICE_X43Y19         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  EXE_MEM_reg_reg[result_src][1]/Q
+                         net (fo=1, routed)           0.056     0.197    EXE_MEM_reg_reg[result_src_n_0_][1]
+    SLICE_X43Y19         FDRE                                         r  MEM_WB_reg_reg[result_src][1]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 IF_DEV_reg_reg[PC][17]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            DEC_EXE_reg_reg[PC][17]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.238ns  (logic 0.141ns (59.277%)  route 0.097ns (40.723%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y24         FDRE                         0.000     0.000 r  IF_DEV_reg_reg[PC][17]/C
+    SLICE_X41Y24         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  IF_DEV_reg_reg[PC][17]/Q
+                         net (fo=1, routed)           0.097     0.238    IF_DEV_reg_reg[PC_n_0_][17]
+    SLICE_X40Y24         FDRE                                         r  DEC_EXE_reg_reg[PC][17]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 IF_DEV_reg_reg[ir][25]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            DEC_EXE_reg_reg[j_imm][5]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.238ns  (logic 0.128ns (53.725%)  route 0.110ns (46.275%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X47Y17         FDRE                         0.000     0.000 r  IF_DEV_reg_reg[ir][25]/C
+    SLICE_X47Y17         FDRE (Prop_fdre_C_Q)         0.128     0.128 r  IF_DEV_reg_reg[ir][25]/Q
+                         net (fo=1, routed)           0.110     0.238    jtype[5]
+    SLICE_X44Y17         FDRE                                         r  DEC_EXE_reg_reg[j_imm][5]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 IF_DEV_reg_reg[PC][23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            DEC_EXE_reg_reg[PC][23]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.240ns  (logic 0.141ns (58.821%)  route 0.099ns (41.179%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y24         FDRE                         0.000     0.000 r  IF_DEV_reg_reg[PC][23]/C
+    SLICE_X41Y24         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  IF_DEV_reg_reg[PC][23]/Q
+                         net (fo=1, routed)           0.099     0.240    IF_DEV_reg_reg[PC_n_0_][23]
+    SLICE_X40Y24         FDRE                                         r  DEC_EXE_reg_reg[PC][23]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 my_memory/ioBuffer_reg[23]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            MEM_WB_reg_reg[mem_result][23]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.240ns  (logic 0.186ns (77.466%)  route 0.054ns (22.534%))
+  Logic Levels:           2  (FDRE=1 LUT4=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X53Y32         FDRE                         0.000     0.000 r  my_memory/ioBuffer_reg[23]/C
+    SLICE_X53Y32         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  my_memory/ioBuffer_reg[23]/Q
+                         net (fo=1, routed)           0.054     0.195    my_memory/ioBuffer[23]
+    SLICE_X52Y32         LUT4 (Prop_lut4_I0_O)        0.045     0.240 r  my_memory/MEM_WB_reg[mem_result][23]_i_1/O
+                         net (fo=1, routed)           0.000     0.240    dout2[23]
+    SLICE_X52Y32         FDRE                                         r  MEM_WB_reg_reg[mem_result][23]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 DEC_EXE_reg_reg[PC_PLUS4][7]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            EXE_MEM_reg_reg[PC_PLUS4][7]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.241ns  (logic 0.128ns (53.195%)  route 0.113ns (46.805%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X48Y22         FDRE                         0.000     0.000 r  DEC_EXE_reg_reg[PC_PLUS4][7]/C
+    SLICE_X48Y22         FDRE (Prop_fdre_C_Q)         0.128     0.128 r  DEC_EXE_reg_reg[PC_PLUS4][7]/Q
+                         net (fo=1, routed)           0.113     0.241    DEC_EXE_reg_reg[PC_PLUS_n_0_4][7]
+    SLICE_X49Y22         FDRE                                         r  EXE_MEM_reg_reg[PC_PLUS4][7]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 EXE_MEM_reg_reg[PC_PLUS4][25]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            MEM_WB_reg_reg[PC_PLUS4][25]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.247ns  (logic 0.141ns (57.045%)  route 0.106ns (42.955%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X49Y29         FDRE                         0.000     0.000 r  EXE_MEM_reg_reg[PC_PLUS4][25]/C
+    SLICE_X49Y29         FDRE (Prop_fdre_C_Q)         0.141     0.141 r  EXE_MEM_reg_reg[PC_PLUS4][25]/Q
+                         net (fo=1, routed)           0.106     0.247    EXE_MEM_reg_reg[PC_PLUS_n_0_4][25]
+    SLICE_X49Y30         FDRE                                         r  MEM_WB_reg_reg[PC_PLUS4][25]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 IF_DEV_reg_reg[ir][29]/C
+                            (rising edge-triggered cell FDRE)
+  Destination:            DEC_EXE_reg_reg[j_imm][9]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.247ns  (logic 0.128ns (51.722%)  route 0.119ns (48.278%))
+  Logic Levels:           1  (FDRE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X45Y15         FDRE                         0.000     0.000 r  IF_DEV_reg_reg[ir][29]/C
+    SLICE_X45Y15         FDRE (Prop_fdre_C_Q)         0.128     0.128 r  IF_DEV_reg_reg[ir][29]/Q
+                         net (fo=1, routed)           0.119     0.247    jtype[9]
+    SLICE_X44Y16         FDRE                                         r  DEC_EXE_reg_reg[j_imm][9]/D
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+

@@ -49,6 +49,9 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     logic mispredict;           // 1 = branch taken or jump in EX
     logic flushD;               // clear IF_DEV_reg (wrong-path instruction)
     
+    logic [31:0] ic_data;     // instruction read from the cache
+    logic ic_filling;         // 1 = cache is being filled this cycle
+    
     /*
     typedef struct packed {
        logic [31:0] ir;
@@ -90,6 +93,7 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
     //cpu output assigns
     assign iobus_addr = EXE_MEM_reg.alu_result;
     assign iobus_out = EXE_MEM_reg.rs2;
+    assign ir = ic_filling ? mem_instr : ic_data;
     
     always_comb begin
         regWrite    = !(IF_DEV_reg.ir[6:0] == 7'b0100011 || IF_DEV_reg.ir[6:0] == 7'b1100011); // not a store/branch
@@ -220,7 +224,7 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         .we (ic_we),
         .data_in (mem_instr), // filled from Memory on a miss
         .hit (ic_hit),
-        .data_out (ir) ); // instruction for IF_DEV_reg
+        .data_out (ic_data) ); // instruction for IF_DEV_reg
 
     //Instruction cache controller
     IM_cache_ctrl myIMctrl (
@@ -228,7 +232,10 @@ module otter_cpu import pipe_pkg::*;(rst,intr,iobus_in,clk,iobus_wr,iobus_out,io
         .rst (rst),
         .hit (ic_hit),
         .we (ic_we),
-        .stall (ic_stall));
+        .stall (ic_stall),
+        .abort (mispredict),
+        .filling (ic_filling)
+        );
     
     //PC and PC mux module
     PC_PCmux myPC (
